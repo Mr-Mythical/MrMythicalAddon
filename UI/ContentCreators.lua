@@ -1,7 +1,7 @@
 --[[
 ContentCreators.lua - UI Content Creation Module
 
-Purpose: Creates dashboard, rewards, and timer content panels for the unified interface
+Purpose: Creates dashboard, links, rewards, and timer content panels for the unified interface
 Dependencies: UIConstants, UIHelpers, RewardsFunctions, DungeonData
 Author: Braunerr
 --]]
@@ -33,11 +33,52 @@ function ContentCreators.dashboard(parentFrame)
     welcome:SetPoint("TOP", subtitle, "BOTTOM", 0, -30)
     welcome:SetWidth(400)
     welcome:SetJustifyH("CENTER")
+
+    if MrMythical.SeasonTitle and MrMythical.TitleUtils then
+        local seasonTitle = MrMythical.SeasonTitle.create(parentFrame, 560)
+        seasonTitle:SetPoint("TOP", welcome, "BOTTOM", 0, -20)
+    end
     
     local addonVersion = C_AddOns.GetAddOnMetadata("MrMythical", "Version") or "?"
     local version = UIHelpers.createFontString(parentFrame, "OVERLAY", "GameFontDisableSmall",
         string.format("Mr. Mythical v%s by Braunerr", addonVersion), "BOTTOM", 0, UIConstants and UIConstants.LAYOUT.LARGE_PADDING or 20)
     UIHelpers.setTextColor(version, "DISABLED")
+end
+
+--- Creates the links page: mrmythical.com, Discord and Patreon, each with a copy button
+--- @param parentFrame Frame The parent frame to attach the links content to
+function ContentCreators.links(parentFrame)
+    local UIConstants = MrMythical.UIConstants
+    local UIHelpers = MrMythical.UIHelpers
+    local Lib = LibStub and LibStub("LibMrMythicalUI-1.0", true)
+
+    if not UIHelpers then
+        return
+    end
+
+    local padding = UIConstants and UIConstants.LAYOUT.LARGE_PADDING or 20
+    local title = UIHelpers.createTitle(parentFrame, "Mr. Mythical Links", "TOP", 0, -padding, 400)
+
+    if not Lib or not Lib.CreateLinksPanel then
+        local missing = UIHelpers.createFontString(parentFrame, "OVERLAY", "GameFontNormal",
+            "Links are not available.", "TOP", 0, -30)
+        missing:SetPoint("TOP", title, "BOTTOM", 0, -30)
+        return
+    end
+
+    local panel = Lib:CreateLinksPanel(parentFrame, {
+        width = 560,
+        intro = "Mr. Mythical is free: a website, a Discord, and these addons, kept running by supporters on Patreon.",
+    })
+    panel:SetPoint("TOP", title, "BOTTOM", 0, -30)
+
+    local hint = UIHelpers.createFontString(parentFrame, "OVERLAY", "GameFontNormalSmall",
+        "Any character's page: right-click a player and choose 'Copy Mr. Mythical link', or type /mrm link Name-Realm.",
+        "TOP", 0, 0)
+    hint:SetPoint("TOP", panel, "BOTTOM", 0, -24)
+    hint:SetWidth(560)
+    hint:SetJustifyH("LEFT")
+    UIHelpers.setTextColor(hint, "INFO_TEXT")
 end
 
 --- Creates the rewards table interface showing Mythic+ rewards for different key levels

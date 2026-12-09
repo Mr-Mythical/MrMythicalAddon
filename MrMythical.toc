@@ -13,12 +13,16 @@ Data/ConfigData.lua
 Data/DungeonData.lua
 Data/ParsingData.lua
 Data/GradientsData.lua
+Data/TitleData.lua
+Data/SupporterData.lua
 Data/RewardsData.lua
 Utils/ColorUtils.lua
 Utils/KeystoneUtils.lua
 Utils/TooltipUtils.lua
 Utils/RewardsFunctions.lua
 Utils/CompletionTracker.lua
+Utils/TitleUtils.lua
+Utils/LinkUtils.lua
 Utils/CommandHandlers.lua
 Options.lua
 UI/UIConstants.lua
@@ -26,6 +30,7 @@ UI/UIHelpers.lua
 UI/Layout.lua
 UI/MainFrameManager.lua
 UI/NavigationManager.lua
+UI/SeasonTitle.lua
 UI/ContentCreators.lua
 UI/ScoreCalculator.lua
 UI/Statistics.lua

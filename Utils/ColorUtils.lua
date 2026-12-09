@@ -74,3 +74,26 @@ local CLASS_COLORS = {
 function ColorUtils.getClassColor(className)
     return CLASS_COLORS[className]
 end
+
+--- Colour of an overall Mythic+ score from the score tiers in GradientsData
+--- (the highest tier at or below the score; the lowest tier below that).
+--- @param score number Overall score
+--- @return string WoW color code, or white if plain colors are enabled
+function ColorUtils.getScoreColor(score)
+    if MRM_SavedVars and MRM_SavedVars.PLAIN_SCORE_COLORS then
+        return ConfigData.COLORS.WHITE
+    end
+    local tiers = MrMythical.GradientsData and MrMythical.GradientsData.GRADIENTS
+    if type(tiers) ~= "table" or #tiers == 0 or type(score) ~= "number" then
+        return ConfigData.COLORS.WHITE
+    end
+    local chosen = tiers[#tiers]
+    for _, tier in ipairs(tiers) do
+        if score >= tier.score then
+            chosen = tier
+            break
+        end
+    end
+    local r, g, b = unpack(chosen.rgbInteger)
+    return string.format("|cff%02x%02x%02x", r, g, b)
+end

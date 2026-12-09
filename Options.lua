@@ -38,6 +38,8 @@ local DEFAULTS = {
     SCORE_DISPLAY = "SHOW",
     SHOW_SCORE_GAIN = true,
     GROUP_SCORE_DISPLAY = "SHIFT_DETAILS",
+    SHOW_MENU_LINKS = true,
+    SHOW_SUPPORTER_BADGE = true,
     UNIFIED_FRAME_POINT = "CENTER",
     UNIFIED_FRAME_RELATIVE_POINT = "CENTER",
     UNIFIED_FRAME_X = 0,
@@ -209,7 +211,13 @@ local TOOLTIPS = {
         WHITE .. "Average Only:|r Show average party gain only\n" ..
         WHITE .. "Modifier for Details:|r Show average by default, hold the reveal modifier for per-player breakdown",
 
-    HIDE_REWARD_NUMBERS = "Hide the numeric values (item level and crest amount) from reward displays, showing only the reward type names."
+    HIDE_REWARD_NUMBERS = "Hide the numeric values (item level and crest amount) from reward displays, showing only the reward type names.",
+
+    SHOW_MENU_LINKS = "Add 'Copy Mr. Mythical link' to right-click menus of players (unit frames, chat names, friends, guild and community members, group finder leaders and applicants). " ..
+        "It shows the character's mrmythical.com page, ready to copy.",
+
+    SHOW_SUPPORTER_BADGE = "Show a Mr. Mythical supporter line on the tooltips of players who support Mr. Mythical on Patreon. " ..
+        "The list comes with each addon update."
 }
 
 --- Creates a setting with appropriate UI element
@@ -554,6 +562,23 @@ function Options.createSettingsInCategory(category)
                     type = "string",
                     tooltip = TOOLTIPS.TOOLTIP_LINE_ORDER,
                     options = DROPDOWN_OPTIONS.TOOLTIP_LINE_ORDER
+                }
+            }
+        },
+        {
+            header = { name = "Mr. Mythical Site", tooltip = "Links to mrmythical.com and supporter badges" },
+            settings = {
+                {
+                    name = "Copy Link in Right-Click Menus",
+                    key = "SHOW_MENU_LINKS",
+                    type = "boolean",
+                    tooltip = TOOLTIPS.SHOW_MENU_LINKS
+                },
+                {
+                    name = "Show Supporter Badge",
+                    key = "SHOW_SUPPORTER_BADGE",
+                    type = "boolean",
+                    tooltip = TOOLTIPS.SHOW_SUPPORTER_BADGE
                 }
             }
         }

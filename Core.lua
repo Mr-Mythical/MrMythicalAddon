@@ -662,6 +662,13 @@ hooksecurefunc("SetItemRef", handleKeystoneChatHyperlink)
 TooltipDataProcessor.AddTooltipPreCall(Enum.TooltipDataType.Item, handleKeystoneTooltip)
 TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, appendKeystoneRewardInfo)
 
+-- Site links in right-click menus and the supporter badge on player tooltips.
+-- Both read their option each time, so turning them off needs no reload.
+if MrMythical.LinkUtils then
+    MrMythical.LinkUtils.registerMenus()
+    MrMythical.LinkUtils.registerTooltip()
+end
+
 GameTooltip:HookScript("OnHide", function(self)
     tooltipKeystoneCache[self] = nil
 end)
