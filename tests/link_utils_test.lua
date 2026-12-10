@@ -158,7 +158,7 @@ registered.MENU_UNIT_TARGET(nil, root, { unit = "target" })
 eq(#root.items, 2, "divider and button added")
 eq(root.items[2].text, "Copy Mr. Mythical link", "button text")
 root.items[2].fn()
-eq(copied[#copied].text, "https://mrmythical.com/character/eu/aggraportugues/%C3%ABlf", "copied link")
+eq(copied[#copied].text, "https://mrmythical.com/character/eu/aggraportugues/%C3%ABlf?src=addon", "copied link")
 eq(copied[#copied].title, "Mr. Mythical: Ëlf-AggraPortuguês", "dialog title")
 
 root = fakeRoot()
@@ -185,14 +185,14 @@ GetCurrentRegion = function() return 3 end
 -- /mrm link
 local before = #copied
 L.handleLinkCommand("")
-eq(copied[#copied].text, "https://mrmythical.com/character/eu/aggraportugues/%C3%ABlf", "/mrm link uses the target")
+eq(copied[#copied].text, "https://mrmythical.com/character/eu/aggraportugues/%C3%ABlf?src=addon", "/mrm link uses the target")
 units.target = nil
 L.handleLinkCommand(nil)
-eq(copied[#copied].text, "https://mrmythical.com/character/eu/tarrenmill/braunerr", "/mrm link falls back to you")
+eq(copied[#copied].text, "https://mrmythical.com/character/eu/tarrenmill/braunerr?src=addon", "/mrm link falls back to you")
 L.handleLinkCommand("  Somebody-Tarren Mill ")
-eq(copied[#copied].text, "https://mrmythical.com/character/eu/tarrenmill/somebody", "/mrm link Name-Realm")
+eq(copied[#copied].text, "https://mrmythical.com/character/eu/tarrenmill/somebody?src=addon", "/mrm link Name-Realm")
 L.handleLinkCommand("Somebody")
-eq(copied[#copied].text, "https://mrmythical.com/character/eu/tarrenmill/somebody", "/mrm link Name: your realm")
+eq(copied[#copied].text, "https://mrmythical.com/character/eu/tarrenmill/somebody?src=addon", "/mrm link Name: your realm")
 eq(#copied, before + 4, "four dialogs")
 
 -- Supporter badge
