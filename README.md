@@ -52,11 +52,10 @@ Access powerful tools through an integrated dashboard interface:
 
 
 
-### **Mr. Mythical Links & Supporter Badges**
+### **Mr. Mythical Links**
 
 - **Copy Mr. Mythical link**: Right-click a player (unit frames, chat names, friends, guild and community members, group finder leaders and applicants) and choose *Copy Mr. Mythical link* to get their mrmythical.com character page, ready for Ctrl+C. Also `/mrm link` and `/mrm link Name-Realm`
-- **Supporter badge**: Players who support Mr. Mythical on Patreon get a *Mr. Mythical supporter* line on their tooltip. The list arrives with the daily addon update
-- Both can be turned off under *Mr. Mythical Site* in the settings. Neither works on players whose names the game hides during combat or in instances
+- It can be turned off under *Mr. Mythical Site* in the settings. It does not work on players whose names the game hides during combat or in instances
 
 
 

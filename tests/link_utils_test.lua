@@ -1,5 +1,5 @@
 -- Run from the repository root: lua tests/link_utils_test.lua
--- Checks Utils/LinkUtils.lua (menu entries, /mrm link, supporter badge) without
+-- Checks Utils/LinkUtils.lua (menu entries, /mrm link) without
 -- the game, with the embedded LibMrMythicalUI and small stand-ins for WoW globals.
 
 -- WoW stand-ins ---------------------------------------------------------------
@@ -56,7 +56,6 @@ function lib:ShowCopyDialog(title, text) copied[#copied + 1] = { title = title, 
 
 MrMythical = {}
 MRM_SavedVars = {}
-dofile("Data/SupporterData.lua")
 dofile("Utils/LinkUtils.lua")
 local L = MrMythical.LinkUtils
 
@@ -68,10 +67,6 @@ local function eq(actual, expected, what)
         io.stdout:write(("FAIL %s: expected %s, got %s\n"):format(what, tostring(expected), tostring(actual)))
     end
 end
-
--- Placeholder data file loads with the contract fields
-eq(MrMythical.SupporterData.generatedAt, 0, "supporter placeholder generatedAt")
-eq(next(MrMythical.SupporterData.characters), nil, "supporter placeholder is empty")
 
 -- splitName
 local n, r = L.splitName("Name-Tarren Mill")
@@ -195,40 +190,10 @@ L.handleLinkCommand("Somebody")
 eq(copied[#copied].text, "https://mrmythical.com/character/eu/tarrenmill/somebody?src=addon", "/mrm link Name: your realm")
 eq(#copied, before + 4, "four dialogs")
 
--- Supporter badge
-MrMythical.SupporterData = { generatedAt = 1, characters = { ["eu:tarrenmill:braunerr"] = true, ["eu:kazzak:fan"] = true } }
-eq(L.isSupporter("Braunerr"), true, "supporter on own realm")
-eq(L.isSupporter("Fan", "Kazzak"), true, "supporter on other realm")
-eq(L.isSupporter("Nobody", "Kazzak"), false, "not a supporter")
-eq(L.isSupporter(SECRET, "Kazzak"), false, "secret name")
-
-L.registerTooltip()
-local onTooltip = tooltipCallbacks[Enum.TooltipDataType.Unit]
-eq(onTooltip, L.onUnitTooltip, "unit tooltip hook registered")
-local function fakeTooltip(unit)
-    local tip = { lines = {} }
-    function tip:GetUnit() return "Name", unit end
-    function tip:AddLine(text) self.lines[#self.lines + 1] = text end
-    return tip
-end
-local tip = fakeTooltip("player")
-onTooltip(tip)
-eq(#tip.lines, 1, "badge added for a supporter")
-eq(tip.lines[1], lib:SupporterBadgeText(), "badge text")
-eq(tip.lines[1]:find("Mr. Mythical supporter", 1, true) ~= nil, true, "badge says supporter")
-tip = fakeTooltip("party1")
-onTooltip(tip)
-eq(#tip.lines, 0, "secret unit: no badge")
-tip = fakeTooltip(SECRET)
-onTooltip(tip)
-eq(#tip.lines, 0, "secret unit token: no badge")
-tip = fakeTooltip("focus")
-onTooltip(tip)
-eq(#tip.lines, 0, "NPC: no badge")
-MRM_SavedVars.SHOW_SUPPORTER_BADGE = false
-tip = fakeTooltip("player")
-onTooltip(tip)
-eq(#tip.lines, 0, "option off: no badge")
+-- No supporter badge: nothing in game depends on who pays (Blizzard's addon policy).
+eq(L.isSupporter, nil, "no supporter lookup")
+eq(L.registerTooltip, nil, "no tooltip hook")
+eq(tooltipCallbacks[Enum.TooltipDataType.Unit], nil, "no unit tooltip callback")
 
 if failures > 0 then
     io.stdout:write(("%d of %d checks failed\n"):format(failures, checks))

@@ -1,11 +1,11 @@
 --[[
-LinkUtils.lua - Mr. Mythical site links and supporter badges
+LinkUtils.lua - Mr. Mythical site links
 
-Purpose: "Copy Mr. Mythical link" in right-click menus and /mrm link, and the
-         supporter badge on player tooltips. Works out a character's name and
-         realm from a unit, a menu or typed text, and skips anything the game
-         hands over as a secret value (Midnight: combat and instances).
-Dependencies: LibMrMythicalUI-1.0 (Mythical.lua), SupporterData
+Purpose: "Copy Mr. Mythical link" in right-click menus and /mrm link. Works
+         out a character's name and realm from a unit, a menu or typed text,
+         and skips anything the game hands over as a secret value (Midnight:
+         combat and instances).
+Dependencies: LibMrMythicalUI-1.0 (Mythical.lua)
 Author: Braunerr
 --]]
 
@@ -278,55 +278,6 @@ function LinkUtils.registerMenus()
     for _, tag in ipairs(LinkUtils.menuTags()) do
         Menu.ModifyMenu(tag, LinkUtils.makeMenuCallback(tag))
     end
-end
-
---[[ Supporter badge ]]
-
---- True when the character shows a Mr. Mythical supporter badge on the site.
---- @param name string
---- @param realm string|nil nil for your own realm
---- @return boolean
-function LinkUtils.isSupporter(name, realm)
-    local data = MrMythical.SupporterData
-    local Lib = getUILib()
-    if type(data) ~= "table" or type(data.characters) ~= "table" or not Lib or not plainString(name) then
-        return false
-    end
-    local key = Lib:CharacterKey(name, plainString(realm))
-    return key ~= nil and data.characters[key] == true
-end
-
-local function badgeEnabled()
-    return not (MRM_SavedVars and MRM_SavedVars.SHOW_SUPPORTER_BADGE == false)
-end
-
---- TooltipDataProcessor post-call for unit tooltips.
---- @param tooltip GameTooltip
-function LinkUtils.onUnitTooltip(tooltip)
-    if not badgeEnabled() or type(tooltip) ~= "table" or not tooltip.GetUnit or not tooltip.AddLine then
-        return
-    end
-    local data = MrMythical.SupporterData
-    if type(data) ~= "table" or type(data.characters) ~= "table" or next(data.characters) == nil then
-        return
-    end
-    local ok, _, unit = pcall(tooltip.GetUnit, tooltip)
-    if not ok or LinkUtils.isSecret(unit) or not unit then
-        return
-    end
-    local name, realm = LinkUtils.nameRealmFromUnit(unit)
-    if name and LinkUtils.isSupporter(name, realm) then
-        tooltip:AddLine(getUILib():SupporterBadgeText())
-    end
-end
-
---- Hooks unit tooltips once.
-function LinkUtils.registerTooltip()
-    if LinkUtils._tooltipRegistered or not (TooltipDataProcessor and Enum and Enum.TooltipDataType) then
-        return
-    end
-    LinkUtils._tooltipRegistered = true
-    TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Unit, LinkUtils.onUnitTooltip)
 end
 
 return LinkUtils

@@ -14,7 +14,6 @@ Data/DungeonData.lua
 Data/ParsingData.lua
 Data/GradientsData.lua
 Data/TitleData.lua
-Data/SupporterData.lua
 Data/RewardsData.lua
 Utils/ColorUtils.lua
 Utils/KeystoneUtils.lua
