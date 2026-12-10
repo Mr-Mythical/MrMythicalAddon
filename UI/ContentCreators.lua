@@ -45,7 +45,7 @@ function ContentCreators.dashboard(parentFrame)
     UIHelpers.setTextColor(version, "DISABLED")
 end
 
---- Creates the links page: mrmythical.com, Discord and Patreon, each with a copy button
+--- Creates the links page: mrmythical.com and Discord, each with a copy button
 --- @param parentFrame Frame The parent frame to attach the links content to
 function ContentCreators.links(parentFrame)
     local UIConstants = MrMythical.UIConstants
@@ -68,7 +68,7 @@ function ContentCreators.links(parentFrame)
 
     local panel = Lib:CreateLinksPanel(parentFrame, {
         width = 560,
-        intro = "Mr. Mythical is free: a website, a Discord, and these addons, kept running by supporters on Patreon.",
+        intro = "Mr. Mythical is a website, a Discord and these addons. Copy a link and open it in your browser.",
     })
     panel:SetPoint("TOP", title, "BOTTOM", 0, -30)
 

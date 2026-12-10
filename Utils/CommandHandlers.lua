@@ -40,7 +40,7 @@ function CommandHandlers.handleHelpCommand()
     print(ConfigData.COLORS.WHITE .. "  /mrm times - Open dungeon timers with chest thresholds")
     print(ConfigData.COLORS.WHITE .. "  /mrm link - Copy the Mr. Mythical link of your target (or yourself)")
     print(ConfigData.COLORS.WHITE .. "  /mrm link Name-Realm - Copy the Mr. Mythical link of any character")
-    print(ConfigData.COLORS.WHITE .. "  /mrm links - Mr. Mythical website, Discord and Patreon")
+    print(ConfigData.COLORS.WHITE .. "  /mrm links - Mr. Mythical website and Discord")
     print(ConfigData.COLORS.WHITE .. "  /mrm settings - Open addon settings panel (config/options also work)")
     print(ConfigData.COLORS.WHITE .. "  /mrm help - Show this help message")
 end

@@ -48,7 +48,7 @@ Access powerful tools through an integrated dashboard interface:
 - **Statistics Overview**: Per-character stats for the current season — completions, overtime, and abandoned runs
 - **Run Tracking**: Automatically logs runs on dungeon start and completion with recent activity and dungeon breakdowns
 - **Season Title Tracker**: The dashboard shows your region's season title cutoff (top 0.1%), the points you still need, this week's change, the projected cutoff (in 4 weeks or at season end) and what you need for it, your next Keystone achievement, and how old the data is. The cutoffs come from Raider.IO via mrmythical.com and arrive with the daily addon update
-- **Links**: The dashboard **Links** tab has mrmythical.com, the Discord and Patreon, each ready to copy
+- **Links**: The dashboard **Links** tab has mrmythical.com and the Discord, each ready to copy
 
 
 
@@ -72,7 +72,7 @@ Access all features via convenient chat commands:
 - `/mrm times` - Open dungeon timer calculator with chest thresholds
 - `/mrm link` - Copy the Mr. Mythical link of your target (or yourself when you have no player targeted)
 - `/mrm link Name-Realm` - Copy the Mr. Mythical link of any character in your region (`Name` alone uses your realm)
-- `/mrm links` - Open the Links tab: website, Discord and Patreon
+- `/mrm links` - Open the Links tab: website and Discord
 - `/mrm settings` - Open addon settings panel (also `/mrm config` or `/mrm options`)
 - `/mrm help` - Display all available commands
 
