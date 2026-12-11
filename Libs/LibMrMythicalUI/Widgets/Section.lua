@@ -24,7 +24,6 @@ function lib:CreateSection(parent, opts)
 	opts = opts or {}
 	local width = opts.width or 300
 	local height = opts.height or 120
-	local titleH = Theme.LAYOUT.LARGE_ROW_HEIGHT or 30
 
 	local frame = CreateFrame("Frame", opts.name, parent)
 	frame:SetSize(width, height)
