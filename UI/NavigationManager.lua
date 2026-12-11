@@ -17,7 +17,8 @@ NavigationManager.BUTTON_DATA = {
     {id = "scores", text = "Scores", y = -100},
     {id = "stats", text = "Statistics", y = -140},
     {id = "times", text = "Times", y = -180},
-    {id = "settings", text = "Settings", y = -220}
+    {id = "links", text = "Links", y = -220},
+    {id = "settings", text = "Settings", y = -260}
 }
 
 local function getUILib()

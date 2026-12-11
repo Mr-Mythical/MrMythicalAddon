@@ -11,7 +11,7 @@ local MrMythical = MrMythical or {}
 MrMythical.ConfigData = {
     COLORS = {
         WHITE = "|cffffffff",
-        GOLD = "|cffffcc00", 
+        GOLD = "|cffffcc00",
         GREEN = "|cff00ff00",
         YELLOW = "|cffffff00",
         GRAY = "|cff808080",
@@ -21,7 +21,7 @@ MrMythical.ConfigData = {
 
     REGION_MAP = {
         [1] = "us",
-        [2] = "kr", 
+        [2] = "kr",
         [3] = "eu",
         [4] = "tw",
         [5] = "cn"

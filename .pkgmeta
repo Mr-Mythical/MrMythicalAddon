@@ -1,0 +1,4 @@
+package-as: MrMythical
+
+ignore:
+  - tests

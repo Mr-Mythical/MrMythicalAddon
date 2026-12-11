@@ -18,17 +18,17 @@ function Statistics.create(parentFrame)
     local row1 = CreateFrame("Frame", nil, parentFrame)
     row1:SetPoint("TOPLEFT", UIConstants.LAYOUT.LARGE_PADDING, -UIConstants.LAYOUT.LARGE_PADDING)
     row1:SetSize(UIConstants.FRAME.CONTENT_WIDTH - (UIConstants.LAYOUT.LARGE_PADDING * 2), 220)
-    
+
     local row2 = CreateFrame("Frame", nil, parentFrame)
     row2:SetPoint("TOPLEFT", UIConstants.LAYOUT.LARGE_PADDING, -250)
     row2:SetSize(UIConstants.FRAME.CONTENT_WIDTH - (UIConstants.LAYOUT.LARGE_PADDING * 2), 220)
-    
+
     local statsOverview = Statistics.createStatsOverview(row1)
     local recentActivity = Statistics.createRecentActivity(row1)
     local dungeonBreakdown = Statistics.createDungeonBreakdown(row2)
-    
+
     Statistics.updateStats(statsOverview, recentActivity, dungeonBreakdown)
-    
+
     parentFrame:SetScript("OnShow", function()
         if statsOverview and recentActivity and dungeonBreakdown then
             C_Timer.After(0.1, function()
@@ -57,7 +57,7 @@ end
 function Statistics.createRecentActivity(parentFrame)
     local activityLabel = UIHelpers.createTitle(parentFrame, "Recent Activity", "TOPLEFT", 340, 0, 320)
     UIHelpers.setTextColor(activityLabel.Label or activityLabel, "SUCCESS_HIGH")
-    
+
     local recentActivity = UIHelpers.createFontString(parentFrame, "OVERLAY", "GameFontNormal",
         "", "TOPLEFT", 340, -30)
     recentActivity:SetWidth(320)
@@ -71,15 +71,15 @@ end
 function Statistics.createDungeonBreakdown(parentFrame)
     local dungeonLabel = UIHelpers.createTitle(parentFrame, "Dungeon Breakdown", "TOPLEFT", 0, 0, 400)
     UIHelpers.setTextColor(dungeonLabel.Label or dungeonLabel, "SUCCESS_HIGH")
-    
+
     local dungeonTableFrame = Statistics.createDungeonTable(parentFrame)
-    
+
     local dungeonRows = {}
-    
+
     C_Timer.After(0.1, function()
         Statistics.updateDungeonBreakdown(dungeonTableFrame, dungeonRows, "seasonal")
     end)
-    
+
     return {
         rows = dungeonRows,
         tableFrame = dungeonTableFrame
@@ -90,7 +90,7 @@ function Statistics.createDungeonTable(parentFrame)
     local dungeonTableFrame = CreateFrame("Frame", nil, parentFrame)
     dungeonTableFrame:SetPoint("TOPLEFT", 0, -25)
     dungeonTableFrame:SetSize(670, 190)
-    
+
     UIHelpers.createHeader(dungeonTableFrame, "Dungeon", 0, 140)
     UIHelpers.createHeader(dungeonTableFrame, "In Time", 140, 70)
     UIHelpers.createHeader(dungeonTableFrame, "Overtime", 210, 70)
@@ -98,7 +98,7 @@ function Statistics.createDungeonTable(parentFrame)
     UIHelpers.createHeader(dungeonTableFrame, "Total", 350, 60)
     UIHelpers.createHeader(dungeonTableFrame, "Completion %", 410, 70)
     UIHelpers.createHeader(dungeonTableFrame, "In Time %", 480, 70)
-    
+
     return dungeonTableFrame
 end
 
@@ -106,37 +106,37 @@ function Statistics.updateDungeonBreakdown(dungeonTableFrame, dungeonRows, stats
     if not stats or not dungeonTableFrame or not dungeonRows then
         return
     end
-    
+
     local statsSource = stats.dungeons
     if not statsSource then
         return
     end
-    
+
     local dungeonData = {}
-    
+
     for mapID, data in pairs(statsSource) do
         local dungeonTotal = (data.completedIntime or 0) + (data.completedOvertime or 0) + (data.abandoned or 0)
         local completedTotal = (data.completedIntime or 0) + (data.completedOvertime or 0)
         local intimeRate = completedTotal > 0 and math.floor((data.completedIntime or 0) / completedTotal * 100) or 0
-        
+
         table.insert(dungeonData, {
             name = data.name or ("Dungeon " .. tostring(mapID)),
             completedIntime = data.completedIntime or 0,
-            completedOvertime = data.completedOvertime or 0, 
+            completedOvertime = data.completedOvertime or 0,
             abandoned = data.abandoned or 0,
             total = dungeonTotal,
             successRate = dungeonTotal > 0 and math.floor((completedTotal / dungeonTotal) * 100) or 0,
             intimeRate = intimeRate
         })
     end
-    
-    table.sort(dungeonData, function(a, b) 
+
+    table.sort(dungeonData, function(a, b)
         if a.total == b.total then
             return a.name < b.name
         end
-        return a.total > b.total 
+        return a.total > b.total
     end)
-    
+
     -- Clear existing rows
     for i = 0, #dungeonRows do
         if dungeonRows[i] then
@@ -153,9 +153,9 @@ function Statistics.updateDungeonBreakdown(dungeonTableFrame, dungeonRows, stats
     for i, data in ipairs(dungeonData) do
         local yOffset = startY - ((i - 1) * UIConstants.LAYOUT.ROW_HEIGHT)
         local isEven = i % 2 == 0
-        
+
         UIHelpers.createRowBackground(dungeonTableFrame, yOffset, 670, isEven)
-        
+
         dungeonRows[i] = {
             name = UIHelpers.createRowText(dungeonTableFrame, data.name, 0, yOffset, 140),
             inTime = UIHelpers.createRowText(dungeonTableFrame, tostring(data.completedIntime), 140, yOffset, 70),
@@ -165,13 +165,13 @@ function Statistics.updateDungeonBreakdown(dungeonTableFrame, dungeonRows, stats
             rate = UIHelpers.createRowText(dungeonTableFrame, string.format("%d%%", data.successRate), 410, yOffset, 70),
             intimeRate = UIHelpers.createRowText(dungeonTableFrame, string.format("%d%%", data.intimeRate), 480, yOffset, 70)
         }
-        
+
         local colorName = UIHelpers.getSuccessRateColor(data.successRate)
         UIHelpers.setTextColor(dungeonRows[i].rate, colorName)
-        
+
         local intimeColorName = UIHelpers.getSuccessRateColor(data.intimeRate)
         UIHelpers.setTextColor(dungeonRows[i].intimeRate, intimeColorName)
-        
+
         if data.completedIntime > 0 then
             UIHelpers.setTextColor(dungeonRows[i].inTime, "SUCCESS_HIGH")
         end
@@ -241,7 +241,7 @@ function Statistics.updateStats(statsOverview, recentActivity, dungeonBreakdown)
 
     local allRuns = CompletionTracker:getRunHistory()
     local activityText = ""
-    
+
     if #allRuns > 0 then
         -- Sort runs by startTime to ensure proper chronological order
         table.sort(allRuns, function(a, b)
@@ -255,7 +255,7 @@ function Statistics.updateStats(statsOverview, recentActivity, dungeonBreakdown)
                 return false  -- Neither has startTime, maintain current order
             end
         end)
-        
+
         local recentRuns = {}
         for i = 1, math.min(8, #allRuns) do
             table.insert(recentRuns, allRuns[i])
@@ -264,19 +264,19 @@ function Statistics.updateStats(statsOverview, recentActivity, dungeonBreakdown)
         for _, run in ipairs(recentRuns) do
             local runResult = CompletionTracker.calculateRunResult(run)
             local dungeonName = run.dungeon.name
-            
+
             if runResult == "completed_intime" or runResult == "completed_overtime" then
                 local chestLevel = run.keystoneUpgradeLevels or 0
                 local timeStr = run.time and MrMythical.DungeonData.formatTime(run.time) or "Unknown"
-                
+
                 local scoreIncrease = 0
                 if run.newOverallDungeonScore and run.oldOverallDungeonScore then
                     scoreIncrease = run.newOverallDungeonScore - run.oldOverallDungeonScore
                 end
-                
-                local color = ""
-                local statusPrefix = ""
-                
+
+                local color
+                local statusPrefix
+
                 if runResult == "completed_intime" then
                     color = "|cFF00FF00"
                     if chestLevel >= 3 then
@@ -292,12 +292,12 @@ function Statistics.updateStats(statsOverview, recentActivity, dungeonBreakdown)
                     color = "|cFF888888"
                     statusPrefix = color .. run.level .. "|r"
                 end
-                
+
                 local scoreStr = ""
                 if scoreIncrease > 0 then
                     scoreStr = string.format(" +%d", scoreIncrease)
                 end
-                
+
                 activityText = activityText .. string.format("\n%s %s%s|r (%s%s)", statusPrefix, color, dungeonName, timeStr, scoreStr)
             elseif runResult == "abandoned" then
                 activityText = activityText .. string.format("\n|cFFFF0000%d|r |cFFFF0000%s|r", run.level, dungeonName)
@@ -308,7 +308,7 @@ function Statistics.updateStats(statsOverview, recentActivity, dungeonBreakdown)
     end
 
     recentActivity:SetText(activityText)
-    
+
     if dungeonBreakdown and dungeonBreakdown.tableFrame and dungeonBreakdown.rows then
         Statistics.updateDungeonBreakdown(dungeonBreakdown.tableFrame, dungeonBreakdown.rows, stats)
     end
