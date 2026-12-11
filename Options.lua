@@ -290,7 +290,7 @@ function Options.createSettingsStructure()
     end
 
     local registry = _G.MrMythicalSettingsRegistry
-    local parentCategory = nil
+    local parentCategory
 
     -- Check if another addon already created the parent category
     if registry.parentCategory then

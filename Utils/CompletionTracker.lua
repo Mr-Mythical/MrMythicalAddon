@@ -74,7 +74,7 @@ CompletionTracker.calculateRunResult = RunResultCalculator.getCategory
 local function manageMemory(historyTable, maxRuns)
     if #historyTable.runs > maxRuns then
         local excess = #historyTable.runs - maxRuns
-        for i = 1, excess do
+        for _ = 1, excess do
             table.remove(historyTable.runs, 1)
         end
         debugLog("Removed %d old runs to manage memory", excess)
@@ -102,7 +102,7 @@ end
 
 function DataCollectors.getDeathData()
     local numDeaths, timeLost = C_ChallengeMode.GetDeathCount()
-    
+
     if numDeaths and numDeaths > 0 then
         return {
             deaths = numDeaths,
@@ -133,7 +133,7 @@ end
 
 function RunRecordManager.updateWithCompletion(runRecord, challengeInfo)
     runRecord.completed = true
-    
+
     local deathData = DataCollectors.getDeathData()
     runRecord.deaths = deathData.deaths
     runRecord.timeLost = deathData.timeLost
@@ -145,16 +145,16 @@ function RunRecordManager.updateWithCompletion(runRecord, challengeInfo)
     if challengeInfo.time and challengeInfo.time > 0 then
         runRecord.time = math.floor(challengeInfo.time / 1000)
     end
-    
+
     runRecord.onTime = challengeInfo.onTime or false
     runRecord.keystoneUpgradeLevels = challengeInfo.keystoneUpgradeLevels or 0
     runRecord.oldOverallDungeonScore = challengeInfo.oldOverallDungeonScore
     runRecord.newOverallDungeonScore = challengeInfo.newOverallDungeonScore
 
-    debugLog("Updated run: %s (+%d) - OnTime: %s, Upgrade: +%d", 
-        runRecord.dungeon.name, runRecord.level, 
+    debugLog("Updated run: %s (+%d) - OnTime: %s, Upgrade: +%d",
+        runRecord.dungeon.name, runRecord.level,
         tostring(runRecord.onTime), runRecord.keystoneUpgradeLevels)
-    
+
     return runRecord
 end
 
@@ -162,7 +162,7 @@ function RunRecordManager.findExistingRun(mapID, level)
     local latestRun = nil
     local latestStartTime = 0
 
-    for i, run in ipairs(MRM_RunHistory.runs) do
+    for _, run in ipairs(MRM_RunHistory.runs) do
         if run.dungeon.mapID == mapID and
            run.level == level and
            not run.completed and
@@ -191,14 +191,14 @@ function CompletionTracker:trackRun(challengeInfo)
         debugLog("Invalid challenge info: expected table, got %s", type(challengeInfo))
         return
     end
-    
+
     if not challengeInfo.mapChallengeModeID then
         debugLog("Invalid challenge info: missing mapChallengeModeID")
         return
     end
 
     local existingRun = RunRecordManager.findExistingRun(challengeInfo.mapChallengeModeID, challengeInfo.level)
-    
+
     if existingRun then
         RunRecordManager.updateWithCompletion(existingRun, challengeInfo)
     else
@@ -215,7 +215,7 @@ function CompletionTracker:getStats()
     local runs = MRM_RunHistory.runs or {}
     local currentCharacterName = UnitName("player")
     local currentSeason = C_MythicPlus.GetCurrentSeason()
-    
+
     local stats = {
         totalRuns = 0,
         completedIntime = 0,
@@ -228,7 +228,7 @@ function CompletionTracker:getStats()
         dungeons = {},
         runHistory = {}
     }
-    
+
     if not currentSeason then
         return stats
     end
@@ -240,9 +240,9 @@ function CompletionTracker:getStats()
             local runSeason = run.seasonID or C_MythicPlus.GetCurrentSeason()
             if runSeason == currentSeason then
                 table.insert(stats.runHistory, run)
-                
+
                 local runResult = RunResultCalculator.getCategory(run)
-                
+
                 if runResult == "completed_intime" then
                     stats.completedIntime = stats.completedIntime + 1
                     stats.bestLevel = math.max(stats.bestLevel, run.level)
@@ -257,7 +257,7 @@ function CompletionTracker:getStats()
                 if not stats.dungeons[mapID] then
                     stats.dungeons[mapID] = StatsAggregator.initializeDungeonStats(mapID, run.dungeon.name)
                 end
-                
+
                 StatsAggregator.updateDungeonStats(stats.dungeons[mapID], run, runResult)
             end
         end
@@ -265,7 +265,7 @@ function CompletionTracker:getStats()
 
     stats.totalRuns = #stats.runHistory
     stats.completed = stats.completedIntime + stats.completedOvertime
-    
+
     if stats.totalRuns > 0 then
         stats.rate = (stats.completed / stats.totalRuns) * 100
         stats.abandonmentRate = (stats.abandoned / stats.totalRuns) * 100
@@ -279,7 +279,7 @@ end
 function CompletionTracker:getRunHistory(filters)
     local stats = self:getStats()
     local characterFilteredRuns = stats.runHistory
-    
+
     if not filters then
         return characterFilteredRuns
     end

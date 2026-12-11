@@ -132,7 +132,8 @@ eq(MrMythical.TitleData.generatedAt, 0, "placeholder file generatedAt")
 eq(T.buildSummary(MrMythical.TitleData, "eu", 2000, 1000).status, "placeholder", "placeholder file status")
 
 -- Dashboard rows (UI/SeasonTitle.lua) from a summary, with the real score colours
-unpack = unpack or table.unpack
+-- The game runs Lua 5.1, where unpack is a global; newer Lua keeps it in table.
+rawset(_G, "unpack", rawget(_G, "unpack") or rawget(table, "unpack"))
 dofile("Data/ConfigData.lua")
 dofile("Data/GradientsData.lua")
 dofile("Utils/ColorUtils.lua")

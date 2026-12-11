@@ -58,7 +58,8 @@ end
 
 --- Label/value rows for a summary from TitleUtils.buildSummary.
 --- @param s table Summary
---- @return table rows { { label, value } }, string|nil note
+--- @return table rows { { label, value } }
+--- @return string|nil note
 function SeasonTitle.buildRows(s)
     local TitleUtils = MrMythical.TitleUtils
     local regionName = s.region and s.region:upper() or "your region"

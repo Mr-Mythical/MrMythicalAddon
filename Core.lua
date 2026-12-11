@@ -460,7 +460,7 @@ local function addScoreToTooltip(tooltip, potentialScore, currentScore, playerGa
     end
 
     local scoreLabel = TooltipUtils.getLabel("score")
-    local scoreLine = ""
+    local scoreLine
     local gainString = ""
     local showScoreGain = MRM_SavedVars.SHOW_SCORE_GAIN ~= false
 

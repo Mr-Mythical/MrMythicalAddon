@@ -196,7 +196,7 @@ function TitleUtils.buildSummary(titleData, regionSlug, score, now)
     if type(titleData) == "table" and (tonumber(titleData.generatedAt) or 0) > 0 and now then
         summary.age = TitleUtils.formatAge(now - titleData.generatedAt)
     end
-    if status ~= "ok" then
+    if status ~= "ok" or not region then
         return summary
     end
 

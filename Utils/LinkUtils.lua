@@ -94,11 +94,11 @@ function LinkUtils.nameRealmFromUnit(unit)
     if not ok or LinkUtils.isSecret(exists) or LinkUtils.isSecret(isPlayer) or not exists or not isPlayer then
         return nil, nil
     end
-    local okName, name, realm = pcall(UnitFullName, unit)
+    local okName, fullName, realm = pcall(UnitFullName, unit)
     if not okName then
         return nil, nil
     end
-    name = plainString(name)
+    local name = plainString(fullName)
     if not name or LinkUtils.isSecret(realm) then
         return nil, nil
     end

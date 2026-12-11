@@ -71,11 +71,11 @@ end
 -- splitName
 local n, r = L.splitName("Name-Tarren Mill")
 eq(n, "Name", "split name"); eq(r, "Tarren Mill", "split realm")
-n, r = L.splitName("Name-Azjol-Nerub")
+r = select(2, L.splitName("Name-Azjol-Nerub"))
 eq(r, "Azjol-Nerub", "realm with a hyphen")
 n, r = L.splitName("Name", "Draenor")
 eq(n, "Name", "name only"); eq(r, "Draenor", "fallback realm")
-n, r = L.splitName("Name")
+r = select(2, L.splitName("Name"))
 eq(r, nil, "no realm")
 eq(L.splitName(""), nil, "empty")
 eq(L.splitName(SECRET), nil, "secret name")
@@ -107,7 +107,7 @@ n, r = L.nameRealmFromMenu("MENU_UNIT_TARGET", nil, { unit = "target", name = "�
 eq(n, "Ëlf", "unit menu name"); eq(r, "AggraPortuguês", "unit menu realm")
 n, r = L.nameRealmFromMenu("MENU_UNIT_FRIEND", nil, { name = "Chatter", surname = "Kazzak", chatTarget = "Chatter-Kazzak" })
 eq(n, "Chatter", "chat name"); eq(r, "Kazzak", "chat realm from chatTarget")
-n, r = L.nameRealmFromMenu("MENU_UNIT_FRIEND", nil, { name = "Chatter", surname = "Kazzak" })
+r = select(2, L.nameRealmFromMenu("MENU_UNIT_FRIEND", nil, { name = "Chatter", surname = "Kazzak" }))
 eq(r, "Kazzak", "chat realm from surname")
 n, r = L.nameRealmFromMenu("MENU_UNIT_COMMUNITIES_GUILD_MEMBER", nil, { name = "Guildie", server = "Silvermoon" })
 eq(n, "Guildie", "community name"); eq(r, "Silvermoon", "community server")
@@ -130,7 +130,7 @@ local applicantParent = { applicantID = 3 }
 local function member(idx) return { memberIdx = idx, GetParent = function() return applicantParent end } end
 n, r = L.nameRealmFromMenu("MENU_LFG_FRAME_MEMBER_APPLY", member(1), nil)
 eq(n, "Applicant", "applicant same realm"); eq(r, nil, "applicant realm nil")
-n, r = L.nameRealmFromMenu("MENU_LFG_FRAME_MEMBER_APPLY", member(2), nil)
+r = select(2, L.nameRealmFromMenu("MENU_LFG_FRAME_MEMBER_APPLY", member(2), nil))
 eq(r, "Draenor", "applicant other realm")
 eq(L.nameRealmFromMenu("MENU_LFG_FRAME_MEMBER_APPLY", member(5), nil), nil, "applicant gone")
 
