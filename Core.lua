@@ -460,7 +460,7 @@ local function addScoreToTooltip(tooltip, potentialScore, currentScore, playerGa
     end
 
     local scoreLabel = TooltipUtils.getLabel("score")
-    local scoreLine = ""
+    local scoreLine
     local gainString = ""
     local showScoreGain = MRM_SavedVars.SHOW_SCORE_GAIN ~= false
 
@@ -661,6 +661,12 @@ hooksecurefunc("SetItemRef", handleKeystoneChatHyperlink)
 
 TooltipDataProcessor.AddTooltipPreCall(Enum.TooltipDataType.Item, handleKeystoneTooltip)
 TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, appendKeystoneRewardInfo)
+
+-- Site links in right-click menus. The option is read each time, so turning
+-- them off needs no reload.
+if MrMythical.LinkUtils then
+    MrMythical.LinkUtils.registerMenus()
+end
 
 GameTooltip:HookScript("OnHide", function(self)
     tooltipKeystoneCache[self] = nil

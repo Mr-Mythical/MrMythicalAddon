@@ -10,7 +10,7 @@ local MrMythical = MrMythical or {}
 
 MrMythical.DungeonData = {
     MYTHIC_MAPS = {},
-    
+
     -- Cache for season/pool tracking
     _seasonCache = {
         seasonID = nil,
@@ -47,24 +47,24 @@ function MrMythical.DungeonData.refreshFromAPI(mapIDsOverride)
 
     for _, id in ipairs(mapIDs) do
         local name, parTime
-        
+
         if C_ChallengeMode and C_ChallengeMode.GetMapUIInfo then
             local n, _, timeLimit = C_ChallengeMode.GetMapUIInfo(id)
             name = type(n) == "string" and n or nil
             parTime = (type(timeLimit) == "number" and timeLimit > 0) and math.floor(timeLimit) or nil
-            
-            if parTime then 
-                withTimers = withTimers + 1 
-            else 
-                table.insert(missingTimers, string.format("%s(%d)", name or "?", id)) 
+
+            if parTime then
+                withTimers = withTimers + 1
+            else
+                table.insert(missingTimers, string.format("%s(%d)", name or "?", id))
             end
         end
-        
+
         local shortName = MrMythical.DungeonData.SHORT_NAMES[id] or nil
-        
-        table.insert(maps, { 
-            id = id, 
-            name = name or ("Map " .. tostring(id)), 
+
+        table.insert(maps, {
+            id = id,
+            name = name or ("Map " .. tostring(id)),
             parTime = parTime,
             shortName = shortName
         })
@@ -179,17 +179,17 @@ function MrMythical.DungeonData.checkSeasonAndPoolChanges()
         currentSeasonID = nil,
         currentPoolSignature = nil
     }
-    
+
     local currentSeasonID = (C_MythicPlus and C_MythicPlus.GetCurrentSeason and C_MythicPlus.GetCurrentSeason())
     local currentPoolSig = MrMythical.DungeonData.getMapPoolSignature()
-    
+
     result.currentSeasonID = currentSeasonID
     result.currentPoolSignature = currentPoolSig
-    
+
     if not (currentSeasonID and currentSeasonID > 0) then
         return result
     end
-    
+
     -- Initialize cache on first run
     local cache = MrMythical.DungeonData._seasonCache
     if not cache.seasonID or cache.seasonID <= 0 then
@@ -197,11 +197,11 @@ function MrMythical.DungeonData.checkSeasonAndPoolChanges()
         cache.mapPoolSignature = currentPoolSig
         return result
     end
-    
+
     -- Check for changes
     result.seasonChanged = currentSeasonID ~= cache.seasonID
     result.poolChanged = currentPoolSig ~= cache.mapPoolSignature
-    
+
     -- Update cache
     if result.seasonChanged then
         cache.seasonID = currentSeasonID
@@ -209,7 +209,7 @@ function MrMythical.DungeonData.checkSeasonAndPoolChanges()
     elseif result.poolChanged and currentPoolSig and currentPoolSig ~= "" then
         cache.mapPoolSignature = currentPoolSig
     end
-    
+
     return result
 end
 
@@ -220,11 +220,11 @@ function MrMythical.DungeonData.formatTime(timeInSeconds)
     if timeInSeconds == nil then
         return "Unknown"
     end
-    
+
     if timeInSeconds <= 0 then
         return "0:00"
     end
-    
+
     local minutes = math.floor(timeInSeconds / 60)
     local seconds = timeInSeconds % 60
     return string.format("%d:%02d", minutes, seconds)
@@ -241,14 +241,14 @@ local function getDungeonScoreFromProfile(profile, targetMapID)
                 local completedLevel = dungeonEntry.level or 0
                 local chestsEarned = dungeonEntry.chests or 0
                 local baseScore = MrMythical.RewardsFunctions.scoreFormula(completedLevel)
-                
+
                 local chestBonus = 0
                 if chestsEarned == 2 then
                     chestBonus = 7.5
                 elseif chestsEarned >= 3 then
                     chestBonus = 15
                 end
-                
+
                 local dungeonScore = baseScore + chestBonus
                 return dungeonScore
             end
@@ -263,36 +263,36 @@ end
 --- @return table groupScoreData A mapping of player names to their dungeon scores
 function MrMythical.DungeonData.getGroupMythicDataParty(playerScore, targetMapID)
     MrMythical.debugLog("Getting group mythic data for map ID: %d", targetMapID)
-    
+
     local groupScoreData = {}
     local playerName = UnitName("player")
     groupScoreData[playerName] = playerScore
-    
+
     local regionNumber = GetCurrentRegion and GetCurrentRegion() or 1
     local region = MrMythical.ConfigData.REGION_MAP[regionNumber] or "us"
     local numGroupMembers = GetNumGroupMembers() or 1
-    
+
     for i = 1, numGroupMembers - 1 do
         local unitID = "party" .. i
         if UnitExists(unitID) then
             local name, realm = UnitName(unitID)
             realm = realm and realm ~= "" and realm or GetRealmName()
-            
+
             if RaiderIO and RaiderIO.GetProfile then
                 local playerProfile = RaiderIO.GetProfile(name, realm, region)
                 local dungeonScore = 0
-                
+
                 if playerProfile and playerProfile.mythicKeystoneProfile then
                     dungeonScore = getDungeonScoreFromProfile(playerProfile, targetMapID)
                 end
-                
+
                 groupScoreData[name] = dungeonScore
             else
                 groupScoreData[name] = 0
             end
         end
     end
-    
+
     return groupScoreData
 end
 
@@ -372,7 +372,7 @@ function MrMythical.DungeonData.getCharacterBestRun(itemString)
         }
     end
 end
-    
+
 --- Retrieves aggregated dungeon data for all mythic+ dungeons
 --- @return table Array of dungeon data with best scores, levels, and timing info
 function MrMythical.DungeonData.getAllDungeonData()
@@ -395,7 +395,7 @@ function MrMythical.DungeonData.getAllDungeonData()
             runTime = bestRunTime
         })
     end
-    
+
     -- Sort by current score (highest first), then by name
     table.sort(dungeonData, function(a, b)
         if a.currentScore == b.currentScore then
@@ -403,7 +403,7 @@ function MrMythical.DungeonData.getAllDungeonData()
         end
         return a.currentScore > b.currentScore
     end)
-    
+
     return dungeonData
 end
 

@@ -18,7 +18,7 @@ local ConfigData = MrMythical.ConfigData
 --- @return string WoW color code in format |cffRRGGBB
 function ColorUtils.interpolateColorFromStops(normalizedValue, colorStops)
     normalizedValue = math.max(0, math.min(1, normalizedValue))
-    
+
     local numStops = #colorStops
     local scaledIndex = normalizedValue * (numStops - 1) + 1
     local lowerIndex = math.floor(scaledIndex)
@@ -27,7 +27,7 @@ function ColorUtils.interpolateColorFromStops(normalizedValue, colorStops)
 
     local lowerRed, lowerGreen, lowerBlue = unpack(colorStops[lowerIndex].rgbInteger)
     local upperRed, upperGreen, upperBlue = unpack(colorStops[upperIndex].rgbInteger)
-    
+
     local finalRed = lowerRed + (upperRed - lowerRed) * interpolationFactor
     local finalGreen = lowerGreen + (upperGreen - lowerGreen) * interpolationFactor
     local finalBlue = lowerBlue + (upperBlue - lowerBlue) * interpolationFactor
@@ -45,10 +45,10 @@ function ColorUtils.calculateGradientColor(value, domainMin, domainMax, colorSto
     if MRM_SavedVars.PLAIN_SCORE_COLORS then
         return ConfigData.COLORS.WHITE
     end
-    
+
     local normalizedValue = (value - domainMin) / (domainMax - domainMin)
     normalizedValue = 1 - normalizedValue  -- Invert so higher values get "better" colors
-    
+
     return ColorUtils.interpolateColorFromStops(normalizedValue, colorStops)
 end
 
@@ -73,4 +73,27 @@ local CLASS_COLORS = {
 --- @return string classColors WoW color code
 function ColorUtils.getClassColor(className)
     return CLASS_COLORS[className]
+end
+
+--- Colour of an overall Mythic+ score from the score tiers in GradientsData
+--- (the highest tier at or below the score; the lowest tier below that).
+--- @param score number Overall score
+--- @return string WoW color code, or white if plain colors are enabled
+function ColorUtils.getScoreColor(score)
+    if MRM_SavedVars and MRM_SavedVars.PLAIN_SCORE_COLORS then
+        return ConfigData.COLORS.WHITE
+    end
+    local tiers = MrMythical.GradientsData and MrMythical.GradientsData.GRADIENTS
+    if type(tiers) ~= "table" or #tiers == 0 or type(score) ~= "number" then
+        return ConfigData.COLORS.WHITE
+    end
+    local chosen = tiers[#tiers]
+    for _, tier in ipairs(tiers) do
+        if score >= tier.score then
+            chosen = tier
+            break
+        end
+    end
+    local r, g, b = unpack(chosen.rgbInteger)
+    return string.format("|cff%02x%02x%02x", r, g, b)
 end

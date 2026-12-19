@@ -15,14 +15,14 @@ local function initializeUnifiedUI()
     local UIConstants = MrMythical.UIConstants
     local MainFrameManager = MrMythical.MainFrameManager
     local NavigationManager = MrMythical.NavigationManager
-    
+
     if not MainFrameManager or not NavigationManager or not UIConstants then
         if MrMythicalDebug then
             print("Mr. Mythical: UI modules not loaded properly")
         end
         return false
     end
-    
+
     local unifiedFrame = MainFrameManager.createUnifiedFrame()
     local navPanel = MainFrameManager.createNavigationPanel(unifiedFrame)
     local contentFrame = MainFrameManager.createContentFrame(unifiedFrame)
@@ -45,10 +45,10 @@ local function initializeUnifiedUI()
     UnifiedUI._navButtons = navButtons
     UnifiedUI._UIConstants = UIConstants
     UnifiedUI._NavigationManager = NavigationManager
-    
+
     -- Initialize with dashboard content
     NavigationManager.showContent("dashboard", contentFrame)
-    
+
     return true
 end
 
@@ -64,7 +64,7 @@ function UnifiedUI:Show(contentType)
     end
 
     self._unifiedFrame:Show()
-    
+
     local NavigationManager = self._NavigationManager
 
     if contentType and contentType ~= "dashboard" then
